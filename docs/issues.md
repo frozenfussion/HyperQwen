@@ -48,7 +48,11 @@ expandable_segments: memory mapping failed with OOM on device 0 while trying to 
 
 **Outcome:** a false alarm. Doctor reads your shell's settings, not `.env`. Inside the container it was `dflash2` with 7 draft tokens, which I confirmed with `docker compose exec single env`.
 
-## 7. My RTX 3090 is power-capped at ~187 W (not solved)
+## 7. My RTX 3090 was power-capped at 187 W (fixed)
+
+**Fixed (update, 28 December 2026):** it was the card itself. It has two 8-pin power connectors, and the second one had burnt out. A little soldering sorted it. On 9 December 2026 it drew up to **338 W** on other AI work, about 91% of its 370 W limit. Every speed in this repo is still from before the repair, at about 187 W. I'll run the tests again later.
+
+The rest of this section is what I wrote at the time.
 
 **What happened:** under load the card sat at 390–615 MHz instead of the usual 1,000+ MHz, and drew only about 187 W, half of its 370 W limit. `nvidia-smi -q -d PERFORMANCE` said the reason was **SW Power Cap**. No heat problem (under 60 °C), no hardware power brake, no locked clocks.
 
